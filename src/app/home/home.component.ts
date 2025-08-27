@@ -31,7 +31,7 @@ export class HomeComponent implements OnInit {
     localStorage.setItem("Email", mail)
     localStorage.setItem("Password", pass)
     localStorage.setItem("Name", name)
-    location.reload();
+    // location.reload(); 
     alert('You are register successfully & Please Login!')
   }
   // use getter

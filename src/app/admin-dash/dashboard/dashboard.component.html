@@ -8,7 +8,7 @@
     <div class="col-12 col-md-3 ps-0 mt-2 mb-2">
       <div class="sidebar">
         <ul class="admin-link text-start p-0 m-0 mt-4">
-          <li><a routerLink="/dashboard" class="fs-5  ">Dashboard</a></li>
+          <li><a routerLink="/admin-dash/dashboard" class="fs-5  ">Dashboard</a></li>
           <li><a routerLink="/admin-dash/user" class="fs-5  ">User</a></li>
           <li><a routerLink="/admin-dash/feedback" class="fs-5   ">Feedback</a></li>
           <li><a routerLink="/admin-dash/ranking" class="fs-5 ">Ranking</a></li>
@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="col-12 col-md  admin-home  mb-5">
-      <table border="1" style="width: 100%;" class="table table-striped text-center">
+      <!-- <table border="1" style="width: 100%;" class="table table-striped text-center">
         <thead class="gradient-custome">
             <tr>
                 <th>S.N.</th>
@@ -85,7 +85,33 @@
                 </td>
             </tr>
         </tbody>
-    </table>
-    </div>
+    </table> -->
+<div class="container my-4">
+  <h2 class="text-center mb-4">Quiz Dashboard</h2>
+
+  <table class="table table-bordered table-hover text-center shadow">
+    <thead class="gradient-custome">
+      <tr>
+        <th>Quiz Title</th>
+        <th>Total Questions</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let quiz of quizzes">
+        <td>{{ quiz.title }}</td>
+        <td>{{ quiz.questions.length }}</td>
+        <td>
+          <!-- <button class="btn btn-success btn-sm me-2" (click)="startQuiz(quiz.id)">Start</button> -->
+          <button class="btn btn-warning btn-sm me-2" (click)="editQuiz(quiz)">Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteQuiz(quiz.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+  </div>
   </div>
 </div>

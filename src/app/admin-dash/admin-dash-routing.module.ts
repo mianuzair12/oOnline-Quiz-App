@@ -12,6 +12,7 @@ const routes: Routes = [
   {path:'feedback',component:FeedbackcheckComponent},
   {path:'ranking',component:RankingComponent},
   {path:'Create-Quiz',component:CreateQuizComponent},
+  {path:'Create-Quiz/:id',component:CreateQuizComponent},
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
 ];
 

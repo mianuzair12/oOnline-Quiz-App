@@ -35,6 +35,8 @@ const routes: Routes = [
     path: 'admin-dash',
     loadChildren: () => import('./admin-dash/admin-dash.module').then(mod => mod.AdminDashModule)
   },
+  // { path: 'admin-dash', loadChildren: () => import('./admin-dash/admin-dash.module').then(m => m.AdminDashModule) }
+
   {
     path: 'user-dash',
     loadChildren: () => import('./user-dash/user-dash.module').then(mod => mod.UserDashModule)

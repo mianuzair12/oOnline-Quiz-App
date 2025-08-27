@@ -1,5 +1,7 @@
 .sidebar {
-    background-color: rgb(224, 3, 224);
+    /* background-color: rgb(224, 3, 224);
+     */
+     background-color:rgb(255, 0, 242);
     color: #fff;
     padding:  20px;
     height: 89vh;
@@ -27,6 +29,7 @@
 }
 .gradient-custome th{
 /* background: linear-gradient(to right, rgba(153, 97, 218, 0.911), rgba(255, 85, 190, 0.9)); */
-background-color: palevioletred;
+/* background-color: palevioletred; */
+  background-color:rgb(255, 0, 242);
  color: #fff;
 }

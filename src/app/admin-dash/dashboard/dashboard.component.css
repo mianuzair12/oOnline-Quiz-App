@@ -27,6 +27,6 @@
 }
 .gradient-custome th{
     /* background: linear-gradient(to right, rgba(153, 97, 218, 0.911), rgba(255, 85, 190, 0.9)); */
-    background-color: palevioletred;
+      background-color:rgb(255, 0, 242);
     color: #fff;
     }

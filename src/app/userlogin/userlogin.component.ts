@@ -32,7 +32,15 @@ export class UserloginComponent {
   if(this.admin.email == mail && this.admin.password == pass){
     localStorage.setItem('Email', this.admin.email);
   localStorage.setItem('Password', this.admin.password);
-
+ 
+     // ✅ UserLogin API me add karna
+    this.serviceService.addUserLogin({
+      email: this.admin.email,
+      password: this.admin.password,
+      time: new Date()   // login time bhi store kar sakte ho
+    }).subscribe(res => {
+      console.log("Login user added to API", res);
+    });
    // Store the name in local storage
 
   this.router.navigate(['user-dash/dashboard']);
