@@ -11,7 +11,9 @@ const routes: Routes = [
   {path:'history',component:UserComponent},
   {path:'userfeedback',component:UserfeedbackComponent},
   {path:'userranking',component:UserrankingComponent},
-  {path:'mcqstest',component:McqsTestComponent},
+  { path: 'user-dash/userranking/:id', component: UserrankingComponent },
+  // {path:'mcqstest',component:McqsTestComponent},
+  {path:'mcqstest/:id',component:McqsTestComponent},
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
 ];
 

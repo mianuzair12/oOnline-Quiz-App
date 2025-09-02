@@ -1,58 +1,92 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute,Router } from '@angular/router';
+import { UserServiceService } from '../../services/user-service.service';
+
 @Component({
   selector: 'app-mcqs-test',
   templateUrl: './mcqs-test.component.html',
   styleUrl: './mcqs-test.component.css'
 })
 export class McqsTestComponent {
-  currentIndex = 0;
-  selectedOption: string | null = null;
-  constructor(private router: Router){}
-  // Define your array of questions with options
-  questions = [
-    {
-      question: 'Question 1: What is Angular?',
-      options: ['A framework', 'A programming language', 'A database', 'An operating system'],
-      correctAnswer: 'A framework'
-    },
-    {
-      question: 'Question 2: How does Angular differ from AngularJS?',
-      options: ['Completely different', 'Angular is the newer version', 'AngularJS is the newer version'    ],
-      correctAnswer: 'Angular is the newer version'
-    },
-    {
-      question: 'Question 3: How does Latest Version of Angular?',
-      options: ['14', '15', '16','17'],
-      correctAnswer: '17'
-    },
-    {
-      question: 'Question 4: How  to created by Angular?',
-      options: ['Google', 'Facebook', 'Instagram','Snapchat'],
-      correctAnswer: 'Google'
-    },
-    {
-      question: 'Question 5:What is TypeScript a Part of Angular?',
-      options: ['No', 'Yes', 'All of the Above'],
-      correctAnswer: 'Yes'
-    },
-    {
-      question: 'Question 6:What is TypeScript a Part of Angular?',
-      options: ['No', 'Yes', 'All of the Above'],
-      correctAnswer: 'Yes'
-    },
-    // Add more questions as needed
-  ];
+  quiz: any;
+  userAnswers: string[] = [];
+  submitted = false;
+  correctCount = 0;
+ quizId!: string;
+  constructor(private route: ActivatedRoute, private service: UserServiceService,
+    private router:Router
+  ) {}
 
-  nextQuestion() {
-    if (this.selectedOption==null) {
-      alert('Please select your correct answer and then click to nect question')
-    } else {
-      if (this.currentIndex < this.questions.length - 1) {
-        this.currentIndex++;
-        this.selectedOption = null; // Reset selected option for the next question
-      }
-      
-    }
+  // ngOnInit(): void {
+  //   const id = this.route.snapshot.paramMap.get('id');
+  //   if (id) {
+  //     this.service.getQuizById(id).subscribe((data: any) => {
+  //       this.quiz = data;
+  //       this.userAnswers = new Array(this.quiz.questions.length).fill('');
+  //     });
+  //   }
+  // }
+ngOnInit(): void {
+  const id = this.route.snapshot.paramMap.get('id');
+  if (id) {
+    this.service.getQuizById(id).subscribe((data: any) => {
+      this.quiz = data;
+      // normalize: ensure every question has correctAnswer
+      this.quiz.questions = this.quiz.questions.map((q: any) => ({
+        ...q,
+        correctAnswer: q.correctAnswer ?? q.answer
+      }));
+      this.userAnswers = new Array(this.quiz.questions.length).fill('');
+    });
   }
+}
+
+  // submitQuiz() {
+  //   this.correctCount = this.quiz.questions.filter(
+  //     (q: any, i: number) => q.answer === this.userAnswers[i]
+  //   ).length;
+  //   this.submitted = true;
+  // }
+//   submitQuiz() {
+//   this.correctCount = this.quiz.questions.filter((q: any, i: number) => {
+//     // support both shapes: {correctAnswer} or {answer}
+//     const correct = ((q.correctAnswer ?? q.answer) ?? '')
+//       .toString().trim().toLowerCase();
+//     const given = (this.userAnswers[i] ?? '')
+//       .toString().trim().toLowerCase();
+//     return correct !== '' && correct === given;
+//   }).length;
+
+//   this.submitted = true;
+// }
+submitQuiz() {
+  this.correctCount = this.quiz.questions.filter(
+    (q: any, i: number) =>
+      (q.correctAnswer ?? q.answer)?.trim().toLowerCase() ===
+      (this.userAnswers[i] ?? '').trim().toLowerCase()
+  ).length;
+
+  this.submitted = true;
+
+  // ✅ save result in API
+const result = {
+  userId: localStorage.getItem('userId') ?? 'guest',
+  quizId: this.quiz.id,   // 👈 important
+  score: this.correctCount,
+  total: this.quiz.questions.length,
+  date: new Date().toISOString()
+};
+
+this.service.saveResult(result).subscribe(() => {
+  console.log('Result saved successfully');
+  console.log('Saving result:', result);
+
+});
+
+}
+back() {
+ this.router.navigate(['/user-dash/userranking', this.quiz.id]);
+
+}
+
 }

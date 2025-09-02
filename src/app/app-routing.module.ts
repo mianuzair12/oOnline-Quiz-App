@@ -5,6 +5,7 @@ import { ContactComponent } from './contact/contact.component';
 import { HomeComponent } from './home/home.component';
 import { UserloginComponent } from './userlogin/userlogin.component';
 import { AdminloginComponent } from './adminlogin/adminlogin.component';
+import { McqsTestComponent } from './user-dash/mcqs-test/mcqs-test.component';
 
 const routes: Routes = [
   
@@ -24,6 +25,7 @@ const routes: Routes = [
     path:'userlogin',
     component:UserloginComponent
   },
+    { path: 'user-dash/mcqstest/:id', component:McqsTestComponent }, 
   {
     path:'adminlogin',
     component:AdminloginComponent
@@ -37,10 +39,11 @@ const routes: Routes = [
   },
   // { path: 'admin-dash', loadChildren: () => import('./admin-dash/admin-dash.module').then(m => m.AdminDashModule) }
 
-  {
-    path: 'user-dash',
-    loadChildren: () => import('./user-dash/user-dash.module').then(mod => mod.UserDashModule)
-  },
+{
+  path: 'user-dash',
+  loadChildren: () => import('./user-dash/user-dash.module').then(mod => mod.UserDashModule)
+}
+
 ];
 
 @NgModule({
